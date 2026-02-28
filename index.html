@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青城茶旅 - 茶宿共生，生活美学聚落</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <!-- AOS Animation Library -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7DA86B', // 茶绿色
+            secondary: '#F5F2EA', // 米白色
+            accent: '#5D4037', // 深褐色
+            highlight: '#3E8989', // 青花色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif SC', 'serif'],
+          },
+          backgroundImage: {
+            'hero-pattern': "url('https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1308717844144717836~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=tgLN19%2B0TEZoju9nsS%2F4%2FxY%2BqaQ%3D')",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .transition-transform {
+        transition-property: transform;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 300ms;
+      }
+      .hover-scale:hover {
+        transform: scale(1.03);
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    }
+    
+    /* Custom Styles */
+    body {
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-bottom: 60px; /* 为底部导航栏留出空间 */
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    .swiper-container {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #7DA86B;
+      border-radius: 3px;
+    }
+    
+    /* 页面切换动画 */
+    .fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* 底部导航栏 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: white;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    
+    /* 茶农体验步骤 */
+    .step-item {
+      position: relative;
+    }
+    
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 30px;
+      height: calc(100% - 30px);
+      width: 2px;
+      background-color: #7DA86B;
+    }
+    
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #7DA86B;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="bg-secondary text-accent">
+  <!-- 顶部导航栏 -->
+  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <img src="https://placehold.co/40x40?text=QT" alt="青城茶旅Logo" class="h-10 w-10 rounded-full">
+        <h1 class="ml-2 text-xl font-bold text-primary">青城茶旅</h1>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="search-btn" class="text-accent">
+          <i class="fa fa-search text-lg"></i>
+        </button>
+        <button id="notification-btn" class="text-accent">
+          <i class="fa fa-bell text-lg"></i>
+        </button>
+        <button id="profile-btn" class="text-accent">
+          <i class="fa fa-user text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区域 -->
+  <main class="pt-16">
+    <!-- 首页 -->
+    <section id="home-page" class="page active fade-in">
+      <!-- 轮播图 -->
+      <div class="relative h-64 bg-cover bg-center" style="background-image: url('https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1308717844144717836~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=tgLN19%2B0TEZoju9nsS%2F4%2FxY%2BqaQ%3D');">
+        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-white text-center p-4">
+          <h2 class="text-3xl font-bold text-shadow mb-2" data-aos="fade-up">茶宿共生</h2>
+          <p class="text-xl text-shadow" data-aos="fade-up" data-aos-delay="100">青城山生活美学聚落</p>
+          <button class="mt-6 bg-primary hover:bg-opacity-90 text-white px-6 py-2 rounded-full shadow-lg" data-aos="fade-up" data-aos-delay="200">
+            立即体验
+          </button>
+        </div>
+      </div>
+
+      <!-- 项目亮点 -->
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-center mb-8">项目亮点与特色</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 亮点1 -->
+          <div class="bg-white rounded-lg shadow-md p-6 hover-scale transition-transform" data-aos="fade-up">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                <i class="fa fa-leaf text-xl"></i>
+              </div>
+              <h3 class="ml-4 text-xl font-bold">茶宿共生体验</h3>
+            </div>
+            <p class="text-gray-600">实现从茶园到客房的无缝衔接，打造可深度参与、全感官沉浸的茶文化度假场景。客房阳台或庭院直连茶田，实现"推窗即茶山"的独特体验。</p>
+          </div>
+          
+          <!-- 亮点2 -->
+          <div class="bg-white rounded-lg shadow-md p-6 hover-scale transition-transform" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                <i class="fa fa-recycle text-xl"></i>
+              </div>
+              <h3 class="ml-4 text-xl font-bold">茶渣循环利用</h3>
+            </div>
+            <p class="text-gray-600">年回收青城雪芽茶渣300-500公斤，开发茶渣香薰、茶皂等高价值文创产品，成本仅8-30元，售价38-168元，实现资源高价值转化与循环经济。</p>
+          </div>
+          
+          <!-- 亮点3 -->
+          <div class="bg-white rounded-lg shadow-md p-6 hover-scale transition-transform" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                <i class="fa fa-users text-xl"></i>
+              </div>
+              <h3 class="ml-4 text-xl font-bold">全龄覆盖体验</h3>
+            </div>
+            <p class="text-gray-600">针对家庭亲子(35%)、康养银发(25%)、企业团建(20%)等客群，提供"小小茶农"、"七日养心"、"团队凝心"等定制化体验产品。</p>
+          </div>
+          
+          <!-- 亮点4 -->
+          <div class="bg-white rounded-lg shadow-md p-6 hover-scale transition-transform" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                <i class="fa fa-line-chart text-xl"></i>
+              </div>
+              <h3 class="ml-4 text-xl font-bold">乡村经济振兴</h3>
+            </div>
+            <p class="text-gray-600">项目运营稳定后预计年营收1,390万元，包括民宿住宿(580万)、体验活动(360万)、餐饮与文创(350万)、线上平台(100万)，带动当地茶农增收。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心体验 -->
+      <div class="bg-primary bg-opacity-10 py-12">
+        <div class="container mx-auto px-4">
+          <h2 class="text-2xl font-bold text-center mb-8">核心体验项目</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 体验1 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up">
+              <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1308717844144717836~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=tgLN19%2B0TEZoju9nsS%2F4%2FxY%2BqaQ%3D" alt="一日茶农体验" class="w-full h-48 object-cover">
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">一日茶农体验</h3>
+                <p class="text-gray-600 mb-4">亲手采摘、炒制、品鉴青城雪芽，体验完整的制茶过程，获得专属定制茶叶。</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-primary font-bold text-lg">¥300/人</span>
+                  <button class="bg-primary text-white px-4 py-2 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">立即预约</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 体验2 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="100">
+              <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-tjoges91tu/bde82c3fbfba97fedbb4c85a96342787~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=fOPGYhgohB2Ak0pTDGoSzYdip3E%3D" alt="茶主题民宿" class="w-full h-48 object-cover">
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">茶主题民宿</h3>
+                <p class="text-gray-600 mb-4">推窗即茶山，茶汤泡池，房内配茶具、茶席、茶文化书籍，体验沉浸式茶文化生活。</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-primary font-bold text-lg">¥800/晚起</span>
+                  <button class="bg-primary text-white px-4 py-2 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">立即预订</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 体验3 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="200">
+              <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/dbbc7f737cf14c858068f48665f234f8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=fDHPxGM1zRvLAmXDFT3AaF%2F9aJo%3D" alt="茶萃SPA" class="w-full h-48 object-cover">
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">茶萃SPA</h3>
+                <p class="text-gray-600 mb-4">以茶籽油、茶花精油为基底，搭配热石按摩，舒缓身心，体验独特的茶疗养生。</p>
+                <div class="flex justify-between items-center">
+                  <span class="text-primary font-bold text-lg">¥580/次</span>
+                  <button class="bg-primary text-white px-4 py-2 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">立即预约</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 文创产品 -->
+      <div class="container mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold text-center mb-8">特色文创产品</h2>
+        
+        <!-- 茶渣循环利用产品 -->
+        <div class="mb-10">
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fa fa-recycle text-primary mr-2"></i>
+            茶渣循环利用产品
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- 产品1 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up">
+              <div class="relative">
+                <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_ef325c1577bdb13f8cf3158e285c2bc6_sx_540826_www750-750~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=%2B2DnBWe3lsQTmdMwKMFj5dpvFy8%3D" alt="茶渣手工皂" class="w-full h-32 object-cover">
+                <span class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">引流款</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-sm">茶渣手工皂</h3>
+                <p class="text-gray-500 text-xs mt-1">茶渣添加比例10%-15%，天然茶色素与清香</p>
+                <div class="flex justify-between items-center mt-2">
+                  <div>
+                    <span class="text-primary font-bold">¥38</span>
+                    <span class="text-gray-400 text-xs line-through ml-1">¥58</span>
+                  </div>
+                  <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs" onclick="addToCart('茶渣手工皂', 38)">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 产品2 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="50">
+              <div class="relative">
+                <img src="https://p11-doubao-search-sign.byteimg.com/labis/b66228eaff72b6eeeff12a578d05c960~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=XxfTQAPkfZd3Gz4WWvL5fQzuUAI%3D" alt="茶渣复合香薰" class="w-full h-32 object-cover">
+                <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">利润款</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-bold text-sm">茶渣复合香薰</h3>
+                <p class="text-gray-500 text-xs mt-1">低温压榨技术提取茶叶残香，搭配本地柏木精油</p>
+                <div class="flex justify-between items-center mt-2">
+                  <div>
+                    <span class="text-primary font-bold">¥128</span>
+                    <span class="text-gray-400 text-xs line-through ml-1">¥168</span>
+                  </div>
+                  <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs" onclick="addToCart('茶渣复合香薰', 128)">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 趣味文创产品 -->
+        <div class="mb-10">
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fa fa-gift text-primary mr-2"></i>
+            趣味文创产品
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- 产品3 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="100">
+              <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/YMVzIvKx_m_aba7f6a302a288016c1282e731232e6f_sx_291706_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=izOSdg9FvlUnrN9kqZAEasNTNzg%3D" alt="茶味陪伴玩偶" class="w-full h-32 object-cover">
+              <div class="p-4">
+                <h3 class="font-bold text-sm">茶味陪伴玩偶</h3>
+                <p class="text-gray-500 text-xs mt-1">内置可更换茶香包，持续1-3个月</p>
+                <div class="flex justify-between items-center mt-2">
+                  <span class="text-primary font-bold">¥168</span>
+                  <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs" onclick="addToCart('茶味陪伴玩偶', 168)">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 产品4 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="150">
+              <img src="https://p11-doubao-search-sign.byteimg.com/ecom-shop-material/JsMcCmZY_m_16f7011275ee10e5906e13d8ee465fbe_sx_395375_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=%2B7rU%2BSWvmY8RrmL2D%2BdbbHskNCA%3D" alt="笔墨生香文具" class="w-full h-32 object-cover">
+              <div class="p-4">
+                <h3 class="font-bold text-sm">笔墨生香文具</h3>
+                <p class="text-gray-500 text-xs mt-1">浸染茶叶萃取液的再生纸笔记本</p>
+                <div class="flex justify-between items-center mt-2">
+                  <span class="text-primary font-bold">¥49</span>
+                  <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs" onclick="addToCart('笔墨生香文具', 49)">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 茶染扎染产品 -->
+        <div>
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fa fa-paint-brush text-primary mr-2"></i>
+            茶染扎染产品
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- 产品5 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="200">
+              <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/7c4bd5788224477b8e43894e533373bf~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=Jl4MGncKlZtYKJs1K2up5fmNiHU%3D" alt="茶染扎染汉服" class="w-full h-32 object-cover">
+              <div class="p-4">
+                <h3 class="font-bold text-sm">茶染扎染汉服</h3>
+                <p class="text-gray-500 text-xs mt-1">"茶褐底纹+蓝白晕染"独特视觉效果</p>
+                <div class="flex justify-between items-center mt-2">
+                  <span class="text-primary font-bold">¥398</span>
+                  <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs" onclick="addToCart('茶染扎染汉服', 398)">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 产品6 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="250">
+              <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/378fe998ddd24ad5a7f19434526505ae~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=Jw7khTvQErhkySLSm4BNUwRR%2Ffg%3D" alt="茶染扎染桌旗" class="w-full h-32 object-cover">
+              <div class="p-4">
+                <h3 class="font-bold text-sm">茶染扎染桌旗</h3>
+                <p class="text-gray-500 text-xs mt-1">自带淡淡茶叶清香，天然面料</p>
+                <div class="flex justify-between items-center mt-2">
+                  <span class="text-primary font-bold">¥158</span>
+                  <button class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-xs" onclick="addToCart('茶染扎染桌旗', 158)">
+                    <i class="fa fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-8">
+          <button class="bg-white border border-primary text-primary px-6 py-2 rounded-full" onclick="showToast('功能开发中，敬请期待')">
+            查看更多产品
+          </button>
+        </div>
+      </div>
+
+      <!-- 用户评价 -->
+      <div class="bg-primary bg-opacity-10 py-12">
+        <div class="container mx-auto px-4">
+          <h2 class="text-2xl font-bold text-center mb-8">用户评价</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 评价1 -->
+            <div class="bg-white rounded-lg shadow-md p-6" data-aos="fade-up">
+              <div class="flex items-center mb-4">
+                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="用户头像" class="w-12 h-12 rounded-full">
+                <div class="ml-4">
+                  <h4 class="font-bold">李女士</h4>
+                  <div class="flex text-yellow-400">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600">"带孩子来体验一日茶农，孩子非常喜欢采茶和炒茶的过程，还学到了很多茶文化知识。民宿环境也很棒，推窗就能看到茶山，非常推荐！"</p>
+            </div>
+            
+            <!-- 评价2 -->
+            <div class="bg-white rounded-lg shadow-md p-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="flex items-center mb-4">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="用户头像" class="w-12 h-12 rounded-full">
+                <div class="ml-4">
+                  <h4 class="font-bold">张先生</h4>
+                  <div class="flex text-yellow-400">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half-o"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600">"公司团建选择了这里，茶艺体验和团队采茶竞赛很有意思，增强了团队凝聚力。茶主题民宿很有特色，茶萃SPA也很放松，下次还会再来。"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 活动日历 -->
+      <div class="container mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold text-center mb-8">近期活动</h2>
+        
+        <!-- 主题活动 -->
+        <div class="mb-10">
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fa fa-calendar-check-o text-primary mr-2"></i>
+            主题活动
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 茶文化节 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up">
+              <div class="flex flex-col md:flex-row">
+                <div class="md:w-2/5">
+                  <div class="bg-primary text-white p-4 text-center h-full flex flex-col justify-center">
+                    <p class="text-sm">2024年</p>
+                    <p class="text-4xl font-bold">3.15-3.20</p>
+                    <p class="text-sm mt-2">为期6天</p>
+                  </div>
+                </div>
+                <div class="p-4 md:w-3/5">
+                  <div class="flex justify-between items-start">
+                    <h3 class="font-bold">青城山茶文化节</h3>
+                    <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">进行中</span>
+                  </div>
+                  <p class="text-gray-600 text-sm mt-2">
+                    每年举办的茶文化盛宴，邀请茶农、茶艺师、茶文化爱好者参与，开展茶艺表演、茶叶品鉴、茶文化论坛等活动。
+                  </p>
+                  <div class="mt-4 flex justify-between items-center">
+                    <span class="text-primary font-bold">免费参与</span>
+                    <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">
+                      立即报名
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 道家文化周 -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="100">
+              <div class="flex flex-col md:flex-row">
+                <div class="md:w-2/5">
+                  <div class="bg-primary text-white p-4 text-center h-full flex flex-col justify-center">
+                    <p class="text-sm">2024年</p>
+                    <p class="text-4xl font-bold">4.5-4.10</p>
+                    <p class="text-sm mt-2">为期6天</p>
+                  </div>
+                </div>
+                <div class="p-4 md:w-3/5">
+                  <div class="flex justify-between items-start">
+                    <h3 class="font-bold">道家文化周</h3>
+                    <span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded">即将开始</span>
+                  </div>
+                  <p class="text-gray-600 text-sm mt-2">
+                    定期举办的道家文化活动，通过道家文化展览、讲座、养生体验、道教音乐演出等形式，弘扬道家文化。
+                  </p>
+                  <div class="mt-4 flex justify-between items-center">
+                    <span class="text-primary font-bold">¥80/人</span>
+                    <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">
+                      立即报名
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 定期活动 -->
+        <div>
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fa fa-calendar text-primary mr-2"></i>
+            定期活动
+          </h3>
+          <div class="overflow-x-auto">
+            <div class="min-w-max">
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- 活动1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="150">
+                  <div class="bg-primary text-white p-2 text-center">
+                    <p class="font-bold">每周六</p>
+                    <p class="text-2xl font-bold">14:00</p>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="font-bold text-sm">茶艺表演与教学</h3>
+                    <p class="text-gray-500 text-xs mt-1">茶田中央玻璃茶亭</p>
+                    <button class="mt-3 w-full bg-primary text-white py-1 rounded text-xs" onclick="showToast('功能开发中，敬请期待')">
+                      了解详情
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- 活动2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="200">
+                  <div class="bg-primary text-white p-2 text-center">
+                    <p class="font-bold">每周日</p>
+                    <p class="text-2xl font-bold">10:00</p>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="font-bold text-sm">亲子自然课堂</h3>
+                    <p class="text-gray-500 text-xs mt-1">自然观察、手工制作</p>
+                    <button class="mt-3 w-full bg-primary text-white py-1 rounded text-xs" onclick="showToast('功能开发中，敬请期待')">
+                      了解详情
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- 活动3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="250">
+                  <div class="bg-primary text-white p-2 text-center">
+                    <p class="font-bold">每月15日</p>
+                    <p class="text-2xl font-bold">15:00</p>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="font-bold text-sm">茶席设计工作坊</h3>
+                    <p class="text-gray-500 text-xs mt-1">茶席美学、布置技巧</p>
+                    <button class="mt-3 w-full bg-primary text-white py-1 rounded text-xs" onclick="showToast('功能开发中，敬请期待')">
+                      了解详情
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- 活动4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform" data-aos="fade-up" data-aos-delay="300">
+                  <div class="bg-primary text-white p-2 text-center">
+                    <p class="font-bold">每月最后一周</p>
+                    <p class="text-2xl font-bold">全天</p>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="font-bold text-sm">茶主题餐饮周</h3>
+                    <p class="text-gray-500 text-xs mt-1">茶香鸡、茶叶煎蛋等</p>
+                    <button class="mt-3 w-full bg-primary text-white py-1 rounded text-xs" onclick="showToast('功能开发中，敬请期待')">
+                      了解详情
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 茶宿体验页 -->
+    <section id="experience-page" class="page">
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-center mb-8">茶宿体验</h2>
+        
+        <!-- 体验选项卡 -->
+        <div class="bg-white rounded-lg shadow-md p-4 mb-8">
+          <div class="flex border-b">
+            <button class="tab-btn flex-1 py-3 font-bold text-primary border-b-2 border-primary" data-tab="tea-farmer">
+              一日茶农
+            </button>
+            <button class="tab-btn flex-1 py-3 font-bold text-gray-400" data-tab="tea-house">
+              茶主题民宿
+            </button>
+            <button class="tab-btn flex-1 py-3 font-bold text-gray-400" data-tab="tea-spa">
+              茶萃SPA
+            </button>
+          </div>
+          
+          <!-- 一日茶农内容 -->
+          <div id="tea-farmer" class="tab-content active py-6">
+            <div class="mb-6">
+              <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1308717844144717836~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=tgLN19%2B0TEZoju9nsS%2F4%2FxY%2BqaQ%3D" alt="一日茶农体验" class="w-full h-48 object-cover rounded-lg mb-4">
+              <h3 class="text-xl font-bold mb-2">一日茶农深度体验</h3>
+              <p class="text-gray-600 mb-4">
+                标准化、可复制的"一日茶农"深度体验产品线，将游客转化为品牌深度参与者，亲手采摘、炒制、品鉴青城雪芽，获得专属定制茶叶。
+              </p>
+              <div class="flex justify-between items-center bg-primary bg-opacity-10 p-3 rounded-lg">
+                <div>
+                  <span class="text-primary font-bold text-xl">¥300/人</span>
+                  <span class="text-gray-500 text-sm ml-2">约6小时</span>
+                </div>
+                <button class="bg-primary text-white px-6 py-2 rounded-full" onclick="showToast('功能开发中，敬请期待')">
+                  立即预约
+                </button>
+              </div>
+            </div>
+            
+            <!-- 体验流程 -->
+            <h4 class="text-lg font-bold mb-4">体验流程</h4>
+            <div class="space-y-6">
+              <!-- 步骤1 -->
+              <div class="step-item pl-12 relative">
+                <div class="step-number absolute left-0 top-0">1</div>
+                <div>
+                  <h5 class="font-bold">清晨采茶 (7:00-9:00)</h5>
+                  <p class="text-gray-600 text-sm mt-1">
+                    在专业茶农带领下，使用统一提供的茶篓与头巾，进入项目专属的标准化示范茶园，学习"一芽一叶"的采摘标准，亲手采摘指定面积的鲜叶。每位游客平均可采摘约200克鲜叶。
+                  </p>
+                </div>
+              </div>
+              
+              <!-- 步骤2 -->
+              <div class="step-item pl-12 relative">
+                <div class="step-number absolute left-0 top-0">2</div>
+                <div>
+                  <h5 class="font-bold">上午炒制 (9:30-11:30)</h5>
+                  <p class="text-gray-600 text-sm mt-1">
+                    在透明的现代化炒茶工坊内，由非遗制茶师傅指导，游客使用专用电炒锅（控温安全）对自采鲜叶进行杀青、揉捻、干燥。工坊设有实时监控与数据屏，展示锅内温度、湿度等关键工艺参数，提升体验的科技感与专业性。
+                  </p>
+                </div>
+              </div>
+              
+              <!-- 步骤3 -->
+              <div class="step-item pl-12 relative">
+                <div class="step-number absolute left-0 top-0">3</div>
+                <div>
+                  <h5 class="font-bold">下午品鉴与封装 (14:00-16:00)</h5>
+                  <p class="text-gray-600 text-sm mt-1">
+                    在茶艺师的指导下，游客学习青城雪芽的标准冲泡技艺，品鉴自己亲手制作的茶叶，并与标准化产品进行风味对比。最后，将自制茶叶（约可得成品茶5克）装入定制包装罐，贴上带有自己姓名、采摘日期与专属二维码的标签，作为独一无二的纪念品。
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 包含内容 -->
+            <h4 class="text-lg font-bold mt-8 mb-4">套餐包含</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">采茶工具（茶篓、头巾）</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">炒茶体验（电炒锅使用）</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">茶艺品鉴课程</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">定制茶叶包装</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">茶点与午餐</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">茶园观光导览</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 茶主题民宿内容 -->
+          <div id="tea-house" class="tab-content py-6">
+            <div class="mb-6">
+              <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-tjoges91tu/bde82c3fbfba97fedbb4c85a96342787~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=fOPGYhgohB2Ak0pTDGoSzYdip3E%3D" alt="茶主题民宿" class="w-full h-48 object-cover rounded-lg mb-4">
+              <h3 class="text-xl font-bold mb-2">茶主题民宿</h3>
+              <p class="text-gray-600 mb-4">
+                川西民居与现代极简融合，大量运用竹、木、麻石等本地材料。客房阳台或庭院直连茶田，实现"推窗即茶山"；部分民宿设茶汤泡池，以茶叶、草药入浴。房内配茶具、茶席、茶文化书籍，并附专属茶农故事册。
+              </p>
+              <div class="flex justify-between items-center bg-primary bg-opacity-10 p-3 rounded-lg">
+                <div>
+                  <span class="text-primary font-bold text-xl">¥800/晚起</span>
+                  <span class="text-gray-500 text-sm ml-2">含早餐</span>
+                </div>
+                <button class="bg-primary text-white px-6 py-2 rounded-full" onclick="showToast('功能开发中，敬请期待')">
+                  立即预订
+                </button>
+              </div>
+            </div>
+            
+            <!-- 房型介绍 -->
+            <h4 class="text-lg font-bold mb-4">房型介绍</h4>
+            <div class="space-y-4">
+              <!-- 房型1 -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h5 class="font-bold">茶山景观房</h5>
+                <div class="flex justify-between mt-2">
+                  <span class="text-primary font-bold">¥800/晚</span>
+                  <span class="text-gray-500 text-sm">25㎡ | 1张大床</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">
+                  推窗即见茶山美景，配有茶席与茶具，可在房间内品茗赏景。
+                </p>
+              </div>
+              
+              <!-- 房型2 -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h5 class="font-bold">茶田庭院房</h5>
+                <div class="flex justify-between mt-2">
+                  <span class="text-primary font-bold">¥1200/晚</span>
+                  <span class="text-gray-500 text-sm">35㎡ | 1张大床+1张单人床</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">
+                  带独立庭院，庭院内设有茶桌与遮阳伞，可在庭院中品茶、休息。
+                </p>
+              </div>
+              
+              <!-- 房型3 -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h5 class="font-bold">茶汤泡池套房</h5>
+                <div class="flex justify-between mt-2">
+                  <span class="text-primary font-bold">¥1800/晚</span>
+                  <span class="text-gray-500 text-sm">50㎡ | 1张大床+客厅</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">
+                  带独立茶汤泡池，可使用茶叶、草药入浴，享受独特的茶疗体验。
+                </p>
+              </div>
+            </div>
+            
+            <!-- 民宿设施 -->
+            <h4 class="text-lg font-bold mt-8 mb-4">民宿设施</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">茶室与茶吧</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">茶主题餐厅</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">24小时前台服务</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">免费WiFi</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">停车场</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">洗衣服务</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 茶萃SPA内容 -->
+          <div id="tea-spa" class="tab-content py-6">
+            <div class="mb-6">
+              <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/dbbc7f737cf14c858068f48665f234f8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=fDHPxGM1zRvLAmXDFT3AaF%2F9aJo%3D" alt="茶萃SPA" class="w-full h-48 object-cover rounded-lg mb-4">
+              <h3 class="text-xl font-bold mb-2">茶萃SPA</h3>
+              <p class="text-gray-600 mb-4">
+                以茶籽油、茶花精油为基底，搭配热石按摩，舒缓身心，体验独特的茶疗养生。
+              </p>
+              <div class="flex justify-between items-center bg-primary bg-opacity-10 p-3 rounded-lg">
+                <div>
+                  <span class="text-primary font-bold text-xl">¥580/次</span>
+                  <span class="text-gray-500 text-sm ml-2">约90分钟</span>
+                </div>
+                <button class="bg-primary text-white px-6 py-2 rounded-full" onclick="showToast('功能开发中，敬请期待')">
+                  立即预约
+                </button>
+              </div>
+            </div>
+            
+            <!-- SPA项目 -->
+            <h4 class="text-lg font-bold mb-4">SPA项目</h4>
+            <div class="space-y-4">
+              <!-- 项目1 -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h5 class="font-bold">茶萃全身按摩</h5>
+                <div class="flex justify-between mt-2">
+                  <span class="text-primary font-bold">¥580/次</span>
+                  <span class="text-gray-500 text-sm">90分钟</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">
+                  使用茶籽油与茶花精油混合的按摩油，结合瑞典式按摩与深层组织按摩技法，缓解疲劳，放松身心。
+                </p>
+              </div>
+              
+              <!-- 项目2 -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h5 class="font-bold">茶渣去角质护理</h5>
+                <div class="flex justify-between mt-2">
+                  <span class="text-primary font-bold">¥380/次</span>
+                  <span class="text-gray-500 text-sm">60分钟</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">
+                  使用特制的茶渣磨砂膏，温和去除身体老废角质，让肌肤重现光滑细腻。
+                </p>
+              </div>
+              
+              <!-- 项目3 -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h5 class="font-bold">茶汤泡浴套餐</h5>
+                <div class="flex justify-between mt-2">
+                  <span class="text-primary font-bold">¥680/次</span>
+                  <span class="text-gray-500 text-sm">120分钟</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">
+                  包含茶汤泡浴、茶萃全身按摩与茶面膜护理，全面放松身心，滋养肌肤。
+                </p>
+              </div>
+            </div>
+            
+            <!-- SPA特色 -->
+            <h4 class="text-lg font-bold mt-8 mb-4">SPA特色</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">天然茶萃成分</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">专业SPA环境</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">定制化护理方案</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fa fa-check-circle text-primary mr-2"></i>
+                <span class="text-gray-600 text-sm">茶香气氛体验</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 文创产品页 -->
+    <section id="products-page" class="page">
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-center mb-8">文创产品</h2>
+        
+        <!-- 产品分类 -->
+        <div class="flex overflow-x-auto pb-2 mb-6">
+          <button class="category-btn whitespace-nowrap px-4 py-2 bg-primary text-white rounded-full mr-3">
+            全部产品
+          </button>
+          <button class="category-btn whitespace-nowrap px-4 py-2 bg-white text-accent rounded-full mr-3">
+            茶渣循环产品
+          </button>
+          <button class="category-btn whitespace-nowrap px-4 py-2 bg-white text-accent rounded-full mr-3">
+            趣味文创
+          </button>
+          <button class="category-btn whitespace-nowrap px-4 py-2 bg-white text-accent rounded-full mr-3">
+            茶主题文具
+          </button>
+          <button class="category-btn whitespace-nowrap px-4 py-2 bg-white text-accent rounded-full">
+            茶萃护肤品
+          </button>
+        </div>
+        
+        <!-- 产品列表 -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- 产品1 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_ef325c1577bdb13f8cf3158e285c2bc6_sx_540826_www750-750~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=%2B2DnBWe3lsQTmdMwKMFj5dpvFy8%3D" alt="茶渣手工皂" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold">茶渣手工皂</h3>
+              <p class="text-gray-600 text-sm mt-1">
+                采用青城雪芽茶渣制成，具有天然茶色素与清香，温和清洁肌肤。
+              </p>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-primary font-bold text-lg">¥38</span>
+                <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="addToCart('茶渣手工皂', 38)">
+                  加入购物车
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品2 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <img src="https://p11-doubao-search-sign.byteimg.com/labis/b66228eaff72b6eeeff12a578d05c960~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=XxfTQAPkfZd3Gz4WWvL5fQzuUAI%3D" alt="茶渣复合香薰" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold">茶渣复合香薰</h3>
+              <p class="text-gray-600 text-sm mt-1">
+                采用低温压榨技术提取茶叶残香，与青城山本地柏木、柑橘精油搭配。
+              </p>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-primary font-bold text-lg">¥128</span>
+                <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="addToCart('茶渣复合香薰', 128)">
+                  加入购物车
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品3 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/YMVzIvKx_m_aba7f6a302a288016c1282e731232e6f_sx_291706_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=izOSdg9FvlUnrN9kqZAEasNTNzg%3D" alt="茶味陪伴玩偶" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold">茶味陪伴玩偶</h3>
+              <p class="text-gray-600 text-sm mt-1">
+                以熊猫、青城山灵猴为原型的绒毛玩偶，内置可更换的茶香包。
+              </p>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-primary font-bold text-lg">¥168</span>
+                <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="addToCart('茶味陪伴玩偶', 168)">
+                  加入购物车
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品4 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <img src="https://p11-doubao-search-sign.byteimg.com/ecom-shop-material/JsMcCmZY_m_16f7011275ee10e5906e13d8ee465fbe_sx_395375_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=%2B7rU%2BSWvmY8RrmL2D%2BdbbHskNCA%3D" alt="笔墨生香文具" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold">笔墨生香文具</h3>
+              <p class="text-gray-600 text-sm mt-1">
+                浸染茶叶萃取液的再生纸笔记本、带有茶叶清香摩擦涂层的铅笔。
+              </p>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-primary font-bold text-lg">¥49</span>
+                <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="addToCart('笔墨生香文具', 49)">
+                  加入购物车
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品5 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/7c4bd5788224477b8e43894e533373bf~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=Jl4MGncKlZtYKJs1K2up5fmNiHU%3D" alt="茶染扎染汉服" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold">茶染扎染汉服</h3>
+              <p class="text-gray-600 text-sm mt-1">
+                采用传统茶染与扎染工艺结合，打造独特纹理的汉服，展现东方美学。
+              </p>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-primary font-bold text-lg">¥398</span>
+                <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="addToCart('茶染扎染汉服', 398)">
+                  加入购物车
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 产品6 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/378fe998ddd24ad5a7f19434526505ae~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798670&x-signature=Jw7khTvQErhkySLSm4BNUwRR%2Ffg%3D" alt="茶染扎染桌旗" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold">茶染扎染桌旗</h3>
+              <p class="text-gray-600 text-sm mt-1">
+                采用茶染扎染工艺制作的桌旗，自带淡淡的茶叶清香，为家居增添雅致。
+              </p>
+              <div class="flex justify-between items-center mt-3">
+                <span class="text-primary font-bold text-lg">¥158</span>
+                <button class="bg-primary text-white px-4 py-1 rounded-full text-sm" onclick="addToCart('茶染扎染桌旗', 158)">
+                  加入购物车
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 购物车按钮 -->
+        <div class="fixed bottom-20 right-6">
+          <button id="cart-btn" class="bg-primary text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center relative">
+            <i class="fa fa-shopping-cart text-xl"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 活动预约页 -->
+    <section id="activities-page" class="page">
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-center mb-8">活动预约</h2>
+        
+        <!-- 活动日历 -->
+        <div class="bg-white rounded-lg shadow-md p-4 mb-8">
+          <div class="flex justify-between items-center mb-4">
+            <button class="text-gray-600">
+              <i class="fa fa-chevron-left"></i>
+            </button>
+            <h3 class="font-bold text-lg">2024年3月</h3>
+            <button class="text-gray-600">
+              <i class="fa fa-chevron-right"></i>
+            </button>
+          </div>
+          
+          <!-- 日历头部 -->
+          <div class="grid grid-cols-7 gap-1 mb-2">
+            <div class="text-center text-gray-500 text-sm py-2">日</div>
+            <div class="text-center text-gray-500 text-sm py-2">一</div>
+            <div class="text-center text-gray-500 text-sm py-2">二</div>
+            <div class="text-center text-gray-500 text-sm py-2">三</div>
+            <div class="text-center text-gray-500 text-sm py-2">四</div>
+            <div class="text-center text-gray-500 text-sm py-2">五</div>
+            <div class="text-center text-gray-500 text-sm py-2">六</div>
+          </div>
+          
+          <!-- 日历内容 -->
+          <div class="grid grid-cols-7 gap-1">
+            <!-- 上个月日期 -->
+            <div class="text-center text-gray-300 py-2">25</div>
+            <div class="text-center text-gray-300 py-2">26</div>
+            <div class="text-center text-gray-300 py-2">27</div>
+            <div class="text-center text-gray-300 py-2">28</div>
+            <div class="text-center text-gray-300 py-2">29</div>
+            <div class="text-center text-gray-300 py-2">30</div>
+            <div class="text-center py-2">1</div>
+            
+            <!-- 本月日期 -->
+            <div class="text-center py-2">2</div>
+            <div class="text-center py-2">3</div>
+            <div class="text-center py-2">4</div>
+            <div class="text-center py-2">5</div>
+            <div class="text-center py-2">6</div>
+            <div class="text-center py-2">7</div>
+            <div class="text-center py-2">8</div>
+            
+            <div class="text-center py-2">9</div>
+            <div class="text-center py-2">10</div>
+            <div class="text-center py-2">11</div>
+            <div class="text-center py-2">12</div>
+            <div class="text-center py-2">13</div>
+            <div class="text-center py-2">14</div>
+            <div class="text-center py-2 bg-primary text-white rounded-full">15</div>
+            
+            <div class="text-center py-2">16</div>
+            <div class="text-center py-2">17</div>
+            <div class="text-center py-2">18</div>
+            <div class="text-center py-2">19</div>
+            <div class="text-center py-2">20</div>
+            <div class="text-center py-2">21</div>
+            <div class="text-center py-2">22</div>
+            
+            <div class="text-center py-2">23</div>
+            <div class="text-center py-2">24</div>
+            <div class="text-center py-2">25</div>
+            <div class="text-center py-2">26</div>
+            <div class="text-center py-2">27</div>
+            <div class="text-center py-2">28</div>
+            <div class="text-center py-2">29</div>
+            
+            <div class="text-center py-2">30</div>
+            <div class="text-center py-2">31</div>
+            <div class="text-center text-gray-300 py-2">1</div>
+            <div class="text-center text-gray-300 py-2">2</div>
+            <div class="text-center text-gray-300 py-2">3</div>
+            <div class="text-center text-gray-300 py-2">4</div>
+            <div class="text-center text-gray-300 py-2">5</div>
+          </div>
+        </div>
+        
+        <!-- 活动列表 -->
+        <div class="space-y-6">
+          <!-- 活动1 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <div class="flex flex-col md:flex-row">
+              <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-tjoges91tu/bde82c3fbfba97fedbb4c85a96342787~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=fOPGYhgohB2Ak0pTDGoSzYdip3E%3D" alt="青城山茶文化节" class="w-full md:w-1/3 h-48 object-cover">
+              <div class="p-6 flex-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-bold mb-2">青城山茶文化节</h3>
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="fa fa-calendar mr-2"></i>
+                      <span>2024年3月15日 - 3月20日</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="fa fa-map-marker mr-2"></i>
+                      <span>青城山茶文化广场</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                      为期6天的茶文化盛宴，包括茶艺表演、茶叶品鉴、茶文化论坛、茶产品展销等活动，邀请茶农、茶艺师、茶文化爱好者共同参与。
+                    </p>
+                  </div>
+                  <span class="bg-primary text-white text-xs px-2 py-1 rounded">进行中</span>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                  <span class="text-primary font-bold">免费参与</span>
+                  <button class="bg-primary text-white px-4 py-2 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">
+                    立即报名
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 活动2 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <div class="flex flex-col md:flex-row">
+              <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1308717844144717836~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=tgLN19%2B0TEZoju9nsS%2F4%2FxY%2BqaQ%3D" alt="道家文化周" class="w-full md:w-1/3 h-48 object-cover">
+              <div class="p-6 flex-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-bold mb-2">道家文化周</h3>
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="fa fa-calendar mr-2"></i>
+                      <span>2024年4月5日 - 4月10日</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="fa fa-map-marker mr-2"></i>
+                      <span>青城山道教文化中心</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                      定期举办道家文化周活动，通过道家文化展览、讲座、养生体验、道教音乐演出等形式，弘扬道家文化，为游客提供丰富的文化体验。
+                    </p>
+                  </div>
+                  <span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded">即将开始</span>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                  <span class="text-primary font-bold">¥80/人</span>
+                  <button class="bg-primary text-white px-4 py-2 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">
+                    立即报名
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 活动3 -->
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover-scale transition-transform">
+            <div class="flex flex-col md:flex-row">
+              <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-6w9my0ksvp/dbbc7f737cf14c858068f48665f234f8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1787798653&x-signature=fDHPxGM1zRvLAmXDFT3AaF%2F9aJo%3D" alt="亲子自然课堂" class="w-full md:w-1/3 h-48 object-cover">
+              <div class="p-6 flex-1">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="text-xl font-bold mb-2">亲子自然课堂</h3>
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="fa fa-calendar mr-2"></i>
+                      <span>2024年4月20日</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm mb-3">
+                      <i class="fa fa-map-marker mr-2"></i>
+                      <span>青城山生态公园</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                      针对亲子家庭，推出自然课堂活动，如自然观察、生态科普、手工制作等，让孩子们在游玩中学习自然知识，培养环保意识。
+                    </p>
+                  </div>
+                  <span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded">即将开始</span>
+                </div>
+                <div class="mt-4 flex justify-between items-center">
+                  <span class="text-primary font-bold">¥120/家庭</span>
+                  <button class="bg-primary text-white px-4 py-2 rounded-full text-sm" onclick="showToast('功能开发中，敬请期待')">
+                    立即报名
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 个人中心页 -->
+    <section id="profile-page" class="page">
+      <div class="container mx-auto px-4 py-8">
+        <!-- 用户信息 -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+          <div class="flex items-center">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="用户头像" class="w-20 h-20 rounded-full">
+            <div class="ml-6">
+              <h3 class="text-xl font-bold">张先生</h3>
+              <p class="text-gray-500">茶旅爱好者</p>
+              <div class="flex items-center mt-2">
+                <span class="bg-primary bg-opacity-10 text-primary text-xs px-2 py-1 rounded mr-2">
+                  <i class="fa fa-leaf mr-1"></i>茶友
+                </span>
+                <span class="bg-highlight bg-opacity-10 text-highlight text-xs px-2 py-1 rounded">
+                  <i class="fa fa-star mr-1"></i>VIP会员
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 功能菜单 -->
+        <div class="bg-white rounded-lg shadow-md mb-8">
+          <!-- 我的订单 -->
+          <div class="border-b">
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-shopping-bag text-primary mr-4"></i>
+                <span>我的订单</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+          
+          <!-- 我的预约 -->
+          <div class="border-b">
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-calendar-check-o text-primary mr-4"></i>
+                <span>我的预约</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+          
+          <!-- 我的收藏 -->
+          <div class="border-b">
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-heart text-primary mr-4"></i>
+                <span>我的收藏</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+          
+          <!-- 茶农日记 -->
+          <div class="border-b">
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-book text-primary mr-4"></i>
+                <span>茶农日记</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+          
+          <!-- 茶树认养 -->
+          <div>
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-tree text-primary mr-4"></i>
+                <span>茶树认养</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 客户服务 -->
+        <div class="bg-white rounded-lg shadow-md mb-8">
+          <!-- 联系客服 -->
+          <div class="border-b">
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-headphones text-primary mr-4"></i>
+                <span>联系客服</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+          
+          <!-- 意见反馈 -->
+          <div class="border-b">
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-comment text-primary mr-4"></i>
+                <span>意见反馈</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+          
+          <!-- 设置 -->
+          <div>
+            <button class="w-full flex justify-between items-center p-4 text-left" onclick="showToast('功能开发中，敬请期待')">
+              <div class="flex items-center">
+                <i class="fa fa-cog text-primary mr-4"></i>
+                <span>设置</span>
+              </div>
+              <i class="fa fa-chevron-right text-gray-400"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 退出登录 -->
+        <button class="w-full bg-white text-gray-600 py-4 rounded-lg shadow-md" onclick="showToast('功能开发中，敬请期待')">
+          退出登录
+        </button>
+      </div>
+    </section>
+
+    <!-- 购物车弹窗 -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-end justify-center">
+      <div class="bg-white rounded-t-lg w-full max-h-[80vh] overflow-y-auto">
+        <div class="p-4 border-b">
+          <div class="flex justify-between items-center">
+            <h3 class="text-xl font-bold">购物车</h3>
+            <button id="close-cart" class="text-gray-500">
+              <i class="fa fa-times text-xl"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div id="cart-items" class="p-4">
+          <!-- 购物车为空状态 -->
+          <div id="empty-cart" class="text-center py-8">
+            <i class="fa fa-shopping-cart text-gray-300 text-5xl mb-4"></i>
+            <p class="text-gray-500">购物车还是空的</p>
+            <button class="mt-4 bg-primary text-white px-6 py-2 rounded-full" onclick="closeCart()">
+              去选购
+            </button>
+          </div>
+          
+          <!-- 购物车商品列表 -->
+          <div id="cart-list" class="hidden space-y-4">
+            <!-- 商品项会通过JavaScript动态添加 -->
+          </div>
+        </div>
+        
+        <div id="cart-footer" class="p-4 border-t hidden">
+          <div class="flex justify-between items-center mb-4">
+            <span>合计:</span>
+            <span id="cart-total" class="text-primary font-bold text-xl">¥0</span>
+          </div>
+          <button class="w-full bg-primary text-white py-3 rounded-lg" onclick="showToast('功能开发中，敬请期待')">
+            结算
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部导航栏 -->
+  <nav class="bottom-nav">
+    <div class="flex justify-around">
+      <button class="nav-btn flex flex-col items-center py-2 px-4 text-primary" data-page="home-page">
+        <i class="fa fa-home text-xl"></i>
+        <span class="text-xs mt-1">首页</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-400" data-page="experience-page">
+        <i class="fa fa-leaf text-xl"></i>
+        <span class="text-xs mt-1">茶宿体验</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-400" data-page="products-page">
+        <i class="fa fa-gift text-xl"></i>
+        <span class="text-xs mt-1">文创产品</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-400" data-page="activities-page">
+        <i class="fa fa-calendar text-xl"></i>
+        <span class="text-xs mt-1">活动预约</span>
+      </button>
+      <button class="nav-btn flex flex-col items-center py-2 px-4 text-gray-400" data-page="profile-page">
+        <i class="fa fa-user text-xl"></i>
+        <span class="text-xs mt-1">我的</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast提示 -->
+  <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-50">
+    功能开发中，敬请期待
+  </div>
+
+  <script>
+    // 初始化AOS动画库
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+      });
+      
+      // 初始化页面
+      initTabs();
+      initCategoryButtons();
+      initCart();
+    });
+    
+    // 页面切换
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
+    
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const targetPageId = button.getAttribute('data-page');
+        
+        // 更新按钮样式
+        navButtons.forEach(btn => {
+          btn.classList.remove('text-primary');
+          btn.classList.add('text-gray-400');
+        });
+        button.classList.remove('text-gray-400');
+        button.classList.add('text-primary');
+        
+        // 切换页面
+        pages.forEach(page => {
+          page.classList.remove('active', 'fade-in');
+        });
+        document.getElementById(targetPageId).classList.add('active', 'fade-in');
+      });
+    });
+    
+    // 选项卡切换
+    function initTabs() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      
+      tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const targetTabId = button.getAttribute('data-tab');
+          
+          // 更新按钮样式
+          tabButtons.forEach(btn => {
+            btn.classList.remove('text-primary', 'border-b-2', 'border-primary');
+            btn.classList.add('text-gray-400');
+          });
+          button.classList.remove('text-gray-400');
+          button.classList.add('text-primary', 'border-b-2', 'border-primary');
+          
+          // 切换内容
+          const tabContents = document.querySelectorAll('.tab-content');
+          tabContents.forEach(content => {
+            content.classList.remove('active');
+          });
+          document.getElementById(targetTabId).classList.add('active');
+        });
+      });
+    }
+    
+    // 分类按钮
+    function initCategoryButtons() {
+      const categoryButtons = document.querySelectorAll('.category-btn');
+      
+      categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          categoryButtons.forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-white', 'text-accent');
+          });
+          button.classList.remove('bg-white', 'text-accent');
+          button.classList.add('bg-primary', 'text-white');
+          
+          // 这里可以添加根据分类筛选产品的逻辑
+          showToast('功能开发中，敬请期待');
+        });
+      });
+    }
+    
+    // 购物车功能
+    let cart = [];
+    
+    function initCart() {
+      const cartBtn = document.getElementById('cart-btn');
+      const cartModal = document.getElementById('cart-modal');
+      const closeCartBtn = document.getElementById('close-cart');
+      
+      cartBtn.addEventListener('click', () => {
+        updateCartUI();
+        cartModal.classList.remove('hidden');
+      });
+      
+      closeCartBtn.addEventListener('click', closeCart);
+      
+      // 点击模态框外部关闭
+      cartModal.addEventListener('click', (e) => {
+        if (e.target === cartModal) {
+          closeCart();
+        }
+      });
+    }
+    
+    function addToCart(productName, price) {
+      const existingItem = cart.find(item => item.name === productName);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: productName,
+          price: price,
+          quantity: 1
+        });
+      }
+      
+      updateCartCount();
+      showToast(`${productName} 已加入购物车`);
+    }
+    
+    function updateCartCount() {
+      const cartCount = document.getElementById('cart-count');
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      
+      cartCount.textContent = totalItems;
+      
+      if (totalItems > 0) {
+        cartCount.classList.remove('hidden');
+      } else {
+        cartCount.classList.add('hidden');
+      }
+    }
+    
+    function updateCartUI() {
+      const cartList = document.getElementById('cart-list');
+      const emptyCart = document.getElementById('empty-cart');
+      const cartFooter = document.getElementById('cart-footer');
+      const cartTotal = document.getElementById('cart-total');
+      
+      if (cart.length === 0) {
+        cartList.classList.add('hidden');
+        emptyCart.classList.remove('hidden');
+        cartFooter.classList.add('hidden');
+        return;
+      }
+      
+      cartList.classList.remove('hidden');
+      emptyCart.classList.add('hidden');
+      cartFooter.classList.remove('hidden');
+      
+      // 清空购物车列表
+      cartList.innerHTML = '';
+      
+      // 添加购物车商品
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        
+        const cartItem = document.createElement('div');
+        cartItem.className = 'flex justify-between items-center border-b pb-4';
+        cartItem.innerHTML = `
+          <div>
+            <h4 class="font-bold">${item.name}</h4>
+            <div class="flex items-center mt-2">
+              <button class="bg-gray-200 w-6 h-6 rounded-full flex items-center justify-center" onclick="updateCartItemQuantity(${index}, -1)">
+                <i class="fa fa-minus text-xs"></i>
+              </button>
+              <span class="mx-3">${item.quantity}</span>
+              <button class="bg-gray-200 w-6 h-6 rounded-full flex items-center justify-center" onclick="updateCartItemQuantity(${index}, 1)">
+                <i class="fa fa-plus text-xs"></i>
+              </button>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-primary font-bold">¥${itemTotal}</span>
+            <button class="block text-gray-400 text-sm mt-2" onclick="removeCartItem(${index})">
+              删除
+            </button>
+          </div>
+        `;
+        
+        cartList.appendChild(cartItem);
+      });
+      
+      // 计算总价
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      cartTotal.textContent = `¥${total}`;
+    }
+    
+    function updateCartItemQuantity(index, change) {
+      cart[index].quantity += change;
+      
+      if (cart[index].quantity <= 0) {
+        removeCartItem(index);
+      } else {
+        updateCartUI();
+        updateCartCount();
+      }
+    }
+    
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+      updateCartCount();
+    }
+    
+    function closeCart() {
+      document.getElementById('cart-modal').classList.add('hidden');
+    }
+    
+    // Toast提示
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
